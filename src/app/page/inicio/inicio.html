@@ -1,0 +1,47 @@
+<div class="relative">
+  <h1 class="text-9xl text-center">Enhance your<br> Financial<br>with
+    <span class="text-[#7E3FFE] underline">Wishpay</span>
+  </h1>
+  <p class="text-slate-500 text-center py-8 text-lg"> Moving money should never take more than a few <br> taps. Tranfers
+    are alwyas free beteen friends.<br>
+    <app-button [label]="'Send money Now'" [style]="'bg-purple-900 text-white my-4 px-10'"></app-button>
+  </p>
+
+  <div class=" relative flex flex-row justify-center gap-8 py-8">
+    <div class="absolute inset-0 flex justify-between items-center px-10">
+      @for (item of nota; track $index) {
+      <div class="flex flex-col gap-4">
+        <h2>{{item.desc}}</h2>
+        <span class="text-6xl">{{item.cant}}</span>
+      </div>
+      }
+    </div>
+    @for (item of logo; track $index) {
+    <img class="w-50 grayscale" [src]="item">
+    }
+  </div>
+  <div class="absolute inset-0 flex justify-between items-center -z-10">
+    <img class="w-80" src="image.png">
+    <img class="w-80" src="image2.png">
+  </div>
+</div>
+
+<div class="px-40 py-10 bg-purple-100/50">
+  <app-head [nombre]="[info[0]]"></app-head>
+  <app-card></app-card>
+</div>
+<div class="px-40 py-10">
+  <app-head [nombre]="[info[1]]" [style]="'mx-auto items-center'"></app-head>
+  <app-grids></app-grids>
+</div>
+<div class="px-40 py-10 bg-linear-90 from-indigo bg-[#320053] flex flex-col md:flex-row">
+  <div class="flex flex-col justify-between">
+    <app-head [nombre]="[info[2]]" [style]="'text-white'"></app-head>
+    <app-button [label]="'Explore more'" [style]="'bg-white px-10'"></app-button>
+  </div>
+  <app-grid-shop></app-grid-shop>
+</div>
+<div class="px-40 py-10">
+  <app-head [nombre]="[info[3]]" [style]="'mx-auto items-center'"></app-head>
+  <app-faq></app-faq>
+</div>

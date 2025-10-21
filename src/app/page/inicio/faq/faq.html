@@ -1,0 +1,25 @@
+<div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+<div class="bg-[#DCC3F1] text-purple-900 p-4 flex flex-col rounded-lg gap-4">
+  <h2 class="font-bold text-lg">Personal</h2>
+  <p>Built-in budgeting and get more from your money with our Standar account.</p>
+  <label><span class="text-4xl">$5</span>/month</label>
+ <app-button [label]="'Try for free'" [style]="'bg-purple-900 text-white my-4 px-10'"></app-button>
+</div>
+<div class="bg-[#320053] text-white col-span-2 p-4 rounded-lg flex flex-col gap-4">
+  <h2 class="font-bold text-lg">Business</h2>
+  <p>Built-in budgeting and get more from your money with our Standar account.</p>
+  <app-button [label]="'Get started'" [style]="'bg-white text-purple-900 my-4 px-10'"></app-button>
+</div>
+</div>
+<div class="flex flex-col w-180 gap-8 mx-auto py-10">
+  <h2 class="text-4xl text-center">FAQ</h2>
+  @for (item of list; track $index) {
+  <div class="rounded-md bg-purple-100/80 p-4">
+    <div class="flex flex-row justify-between">
+      <h4 class="font-bold">{{item.question}}</h4>
+      <button (click)="onToggle($index)"><i class="fa-solid" [class.fa-minus]="toggle()[$index]" [class.fa-plus]="!toggle()[$index]"></i></button>
+    </div>
+    <p class="text-slate-800 w-150 py-4" [class.block]="toggle()[$index]" [class.hidden]="!toggle()[$index]">{{item.answer}}</p>
+  </div>
+  }
+</div>

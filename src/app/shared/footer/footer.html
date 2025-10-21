@@ -1,0 +1,31 @@
+<div class="grid grid-cols-5 gap-8 pt-10 px-40">
+  @for (item of lista; track $index) {
+  <div class="flex flex-col">
+    <h4 class="font-bold text-lg">{{item.name}}</h4>
+    @for (subitem of item.links; track $index) {
+    <a class="underline text-slate-500 py-2">{{subitem}}</a>
+    }
+  </div>
+  }
+  <div>
+    <h4 class="font-bold text-lg">Follow Us</h4>
+    <div class="flex flex-row gap-4 py-4">
+      @for (item of lista_follow; track $index) {
+      <img class="w-10 grayscale" [src]="item" alt="">
+      }
+    </div>
+  </div>
+</div>
+<hr>
+<div class="flex flex-row items-center justify-between px-40">
+  <p class="text-center text-slate-500 py-4">© 2024 Wishpay. All rights reserved.</p>
+  <div class="flex flex-row items-center">
+    <img class="w-20" src="https://img.telemetr.io/c/1Qs5YI/5159100813602303593?ty=l">
+    <h2 class="font-bold">Wishpay</h2>
+  </div>
+  <div class="flex flex-row gap-4 text-slate-500">
+    @for (item of lista_p; track $index) {
+    <a>{{item}}</a>
+    }
+  </div>
+</div>
